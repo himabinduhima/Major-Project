@@ -1,0 +1,87 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="container mt-4">
+  <h2 class="text-center mb-4">How it works</h2>
+
+  <!-- Stepper -->
+  <div class="steps d-flex justify-content-between align-items-center mb-5">
+    <div class="step text-center">
+      <div class="circle bg-success text-white">1</div>
+      <p>User Registration</p>
+    </div>
+    <div class="line"></div>
+    <div class="step text-center">
+      <div class="circle bg-success text-white">2</div>
+      <p>Account is Verified</p>
+    </div>
+    <div class="line"></div>
+    <div class="step text-center">
+      <div class="circle bg-success text-white">3</div>
+      <p>Seller Adds Land</p>
+    </div>
+    <div class="line"></div>
+    <div class="step text-center">
+      <div class="circle bg-success text-white">4</div>
+      <p>Land Gets Verified</p>
+    </div>
+    <div class="line"></div>
+    <div class="step text-center">
+      <div class="circle bg-success text-white">5</div>
+      <p>Seller Adds Land to Blockchain</p>
+    </div>
+    <div class="line"></div>
+    <div class="step text-center">
+      <div class="circle bg-success text-white">6</div>
+      <p>Buyer Sends Request</p>
+    </div>
+    <div class="line"></div>
+    <div class="step text-center">
+      <div class="circle bg-success text-white">7</div>
+      <p>Buyer Makes Payment</p>
+    </div>
+    <div class="line"></div>
+    <div class="step text-center">
+      <div class="circle bg-success text-white">8</div>
+      <p>Ownership Updated on Blockchain</p>
+    </div>
+  </div>
+
+  <!-- Description -->
+  <div class="mt-4">
+    <h4>About the System</h4>
+    <p>
+      Our blockchain-based land registration system ensures secure, transparent, 
+      and tamper-proof property management. Each property is tokenized, 
+      allowing ownership to be tracked on the blockchain. This eliminates 
+      fraud, reduces paperwork, and ensures real-time verification.
+    </p>
+  </div>
+</div>
+
+<style>
+  .steps {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .step {
+    flex: 1;
+    min-width: 120px;
+  }
+  .circle {
+    width: 40px;
+    height: 40px;
+    margin: auto;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+  }
+  .line {
+    flex: 1;
+    height: 2px;
+    background: #28a745;
+  }
+</style>
+{% endblock %}

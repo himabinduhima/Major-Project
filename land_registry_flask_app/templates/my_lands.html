@@ -1,0 +1,40 @@
+{% extends "layout.html" %}
+{% block title %}My Lands{% endblock %}
+{% block content %}
+<div class="container mt-4">
+  <h2 class="mb-3">My Lands</h2>
+  <a href="{{ url_for('add_land') }}" class="btn btn-success mb-3">+ Add New Land</a>
+  <table class="table table-striped table-hover">
+    <thead class="table-dark">
+      <tr>
+        <th>Name</th>
+        <th>Price</th>
+        <th>Location</th>
+        <th>Phone</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for land in lands %}
+      <tr>
+        <td>{{ land.name or "Not specified" }}</td>
+        <td>{{ land.price or "Not specified" }}</td>
+        <td>{{ land.location or "Not specified" }}</td>
+        <td>{{ land.phone or "Not specified" }}</td>
+        <td>
+          <a href="{{ url_for('view_land', land_id=land._id) }}" class="btn btn-sm btn-info">View</a>
+          <a href="{{ url_for('edit_land', land_id=land._id) }}" class="btn btn-sm btn-warning">Edit</a>
+          <form action="{{ url_for('delete_land', land_id=land._id) }}" method="POST" style="display:inline;">
+            <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Delete this land?');">Delete</button>
+          </form>
+        </td>
+      </tr>
+      {% else %}
+      <tr>
+        <td colspan="6" class="text-center">You have not added any lands yet.</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

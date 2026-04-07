@@ -1,0 +1,14 @@
+{% extends "layout.html" %}
+{% block content %}
+<h2>Property Detail</h2>
+<div class="card p-3">
+  <p><strong>Owner:</strong> {{ land.owner }}</p>
+  <p><strong>Location:</strong> {{ land.location }}</p>
+  <p><strong>Address:</strong> {{ land.address }}</p>
+  <p><strong>Price:</strong> {{ land.price }}</p>
+  <p><strong>Latitude / Longitude:</strong> {{ land.latitude }} / {{ land.longitude }}</p>
+  <form method="post" action="{{ url_for('tokenize_endpoint', land_id=land._id) }}">
+    <button class="btn btn-primary">Tokenize on Blockchain</button>
+  </form>
+</div>
+{% endblock %}

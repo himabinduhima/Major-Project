@@ -1,0 +1,21 @@
+{% extends "layout.html" %}
+{% block content %}
+<h2>Admin Dashboard</h2>
+<div class="row">
+  <div class="col-md-4">
+    <div class="card p-3"><h5>Total lands</h5><h2>{{ total_lands }}</h2></div>
+  </div>
+  <div class="col-md-4">
+    <div class="card p-3"><h5>Total tokens</h5><h2>{{ total_tokens }}</h2></div>
+  </div>
+</div>
+<h4 class="mt-4">Users</h4>
+<table class="table">
+  <thead><tr><th>Username</th><th>Role</th></tr></thead>
+  <tbody>
+    {% for u in users %}
+      <tr><td>{{ u.username }}</td><td>{{ u.role or 'user' }}</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

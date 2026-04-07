@@ -1,0 +1,32 @@
+{% extends "layout.html" %}
+{% block content %}
+<h2 class="mb-4">Dashboard</h2>
+<table class="table table-bordered table-hover">
+    <thead class="table-dark">
+        <tr>
+            <th>Name</th>
+            <th>Owner</th>
+            <th>Location</th>
+            <th>Price</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for land in lands %}
+        <tr>
+            <td>{{ land.name }}</td>
+            <td>{{ land.owner_name }}</td>
+            <td>{{ land.location }}</td>
+            <td>{{ land.price }}</td>
+            <td>{{ land.status }}</td>
+            <td>
+                <form action="{{ url_for('delete_land', land_id=land._id) }}" method="post" style="display:inline;">
+                    <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

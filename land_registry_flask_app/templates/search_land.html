@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+  .full-bg-image {
+    width: 100vw;
+    height: calc(100vh - 70px);
+    position: fixed;
+    left: 0; top: 70px; /* adjust to your navbar height */
+    z-index: -1;
+    overflow: hidden;
+  }
+  .full-bg-image img {
+    width: 100vw;
+    height: calc(100vh - 70px);
+    object-fit: cover;
+    display: block;
+    filter: brightness(60%);
+  }
+  .search-form-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh - 70px);
+    position: relative;
+    z-index: 1;
+  }
+  .search-box {
+    background: rgba(0, 51, 102, 0.90);
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.13);
+    max-width: 600px;
+    width: 94%;
+    margin: auto;
+    text-align: center;
+  }
+  .search-box h2 {
+    color: #ffd700;
+    font-weight: bold;
+    font-size: 2rem;
+    margin-bottom: 28px;
+  }
+  .search-box .form-control {
+    padding: 14px;
+    font-size: 1rem;
+    border-radius: 6px;
+    margin-bottom: 20px;
+  }
+  .search-box .btn {
+    background: #ffd600;
+    color: #003366;
+    font-weight: bold;
+    padding: 14px 0;
+    border: none;
+    border-radius: 6px;
+    transition: 0.24s;
+    width: 100%;
+    font-size: 1.18rem;
+    box-shadow: 0 2px 12px rgba(24,32,60,0.10);
+  }
+  .search-box .btn:hover {
+    background: #ffcc00;
+    transform: scale(1.04);
+  }
+</style>
+<div class="full-bg-image">
+  <img src="{{ url_for('static', filename='bg.jpg') }}" alt="Map Background">
+</div>
+
+<div class="search-form-wrapper">
+  <div class="search-box">
+    <h2>Search Land by Registration ID</h2>
+    <form method="POST" action="{{ url_for('search_land') }}">
+      <input type="text" class="form-control" name="registration_id" placeholder="Enter Registration ID (e.g. REG-9WI0T5A3)" required>
+      <button type="submit" class="btn">Search</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

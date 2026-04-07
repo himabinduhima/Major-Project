@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Search Results</title>
+</head>
+<body>
+    {% if land %}
+        <h2>Land Details</h2>
+        <p><strong>Registration ID:</strong> {{ land.registration_id }}</p>
+        <p><strong>Owner:</strong> {{ land.owner_name }}</p>
+        <p><strong>Price:</strong> {{ land.price }}</p>
+    {% else %}
+        <h3>No land found with that Registration ID.</h3>
+    {% endif %}
+</body>
+</html>

@@ -1,0 +1,12 @@
+{% extends "layout.html" %}
+{% block content %}
+<h2>Fraud Reports</h2>
+<table class="table">
+<thead><tr><th>Report ID</th><th>Land ID</th><th>Type</th></tr></thead>
+<tbody>
+  {% for f in frauds %}
+  <tr><td>{{ f.get('fraud_id') }}</td><td>{{ f.get('land_id') }}</td><td>{{ f.get('fraud_type') }}</td></tr>
+  {% endfor %}
+</tbody>
+</table>
+{% endblock %}

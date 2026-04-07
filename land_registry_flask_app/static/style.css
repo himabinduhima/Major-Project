@@ -1,0 +1,74 @@
+/* style.css - enhanced look to match screenshots */
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: #f4f6f9;
+  color: #222;
+}
+
+/* container general adjustments */
+.container {
+  max-width: 1100px;
+}
+
+/* navbar visual */
+.navbar-brand {
+  font-weight: 600;
+  font-size: 22px;
+  color: #111;
+}
+.navbar .nav-link {
+  color: #333;
+}
+.navbar .nav-link:hover {
+  color: #007bff;
+}
+
+/* top hero and cards */
+.card {
+  border: none;
+  border-radius: 8px;
+}
+.card .card-header {
+  border-top-left-radius:8px;
+  border-top-right-radius:8px;
+}
+
+/* headings */
+h1, h2, h3 {
+  color: #111;
+}
+
+/* tables */
+.table th {
+  background-color: #2d9cff;
+  color: #fff;
+}
+.table td, .table th {
+  vertical-align: middle;
+}
+
+/* buttons */
+.btn-primary {
+  background: #6f42c1;
+  border: none;
+}
+.btn-primary:hover {
+  background: #5a35a8;
+}
+
+/* forms */
+.form-control {
+  border-radius: 6px;
+}
+
+/* footer */
+footer {
+  background: #333;
+  color: #fff;
+}
+
+/* responsive tweaks */
+@media (max-width: 768px) {
+  .container { padding: 10px; }
+}

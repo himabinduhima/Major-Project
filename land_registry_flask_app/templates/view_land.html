@@ -1,0 +1,108 @@
+{% extends "layout.html" %}
+{% block title %}Land Details{% endblock %}
+{% block content %}
+<style>
+  .land-details-wrapper {
+    max-width: 700px;
+    margin: 40px auto;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    padding: 25px 30px;
+    font-family: 'Poppins', sans-serif;
+    animation: fadeIn 0.8s ease-in-out;
+  }
+
+  .land-details-wrapper h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    font-weight: bold;
+    color: #28a745;
+  }
+
+  .list-group-item {
+    font-size: 15px;
+    padding: 12px 18px;
+    border: none;
+    border-bottom: 1px solid #f0f0f0;
+  }
+
+  .list-group-item strong {
+    color: #333;
+  }
+
+  .btn-group {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+    gap: 10px;
+  }
+
+  .btn-custom {
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 500;
+    border: none;
+    transition: all 0.3s ease;
+  }
+
+  .btn-info {
+    background: linear-gradient(135deg, #17a2b8, #138496);
+    color: white;
+  }
+
+  .btn-info:hover {
+    background: linear-gradient(135deg, #138496, #17a2b8);
+  }
+
+  .btn-warning {
+    background: linear-gradient(135deg, #ffc107, #e0a800);
+    color: white;
+  }
+
+  .btn-warning:hover {
+    background: linear-gradient(135deg, #e0a800, #ffc107);
+  }
+
+  .btn-danger {
+    background: linear-gradient(135deg, #dc3545, #bd2130);
+    color: white;
+  }
+
+  .btn-danger:hover {
+    background: linear-gradient(135deg, #bd2130, #dc3545);
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+
+<div class="land-details-wrapper">
+  <h2>🏡 Land Details</h2>
+  <ul class="list-group">
+    <li class="list-group-item"><strong>Name:</strong> {{ land.name or "Not specified" }}</li>
+    <li class="list-group-item">
+      <strong>Price:</strong> ₹
+      {% if land.price %}
+        {{ "{:,.2f}".format(land.price | float) }}
+      {% else %}
+        Not specified
+      {% endif %}
+    </li>
+    <li class="list-group-item"><strong>Location:</strong> {{ land.location or "Not specified" }}</li>
+    <li class="list-group-item"><strong>Phone:</strong> {{ land.phone or "Not provided" }}</li>
+    <li class="list-group-item"><strong>Owner:</strong> {{ land.owner or "N/A" }}</li>
+    <li class="list-group-item"><strong>Registration ID:</strong> {{ land.registration_id }}</li>
+  </ul>
+
+  <div class="btn-group">
+    <a href="{{ url_for('edit_land', land_id=land._id) }}" class="btn btn-custom btn-warning">✏ Edit</a>
+    <form action="{{ url_for('delete_land', land_id=land._id) }}" method="post" style="display:inline;">
+      <button type="submit" class="btn btn-custom btn-danger" onclick="return confirm('Delete this land?');">🗑 Delete</button>
+    </form>
+    <a href="{{ url_for('show_lands') }}" class="btn btn-custom btn-info">⬅ Back</a>
+  </div>
+</div>
+{% endblock %}

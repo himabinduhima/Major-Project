@@ -1,0 +1,42 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="mb-4 text-center">Add New Land</h2>
+
+    <form method="POST" action="{{ url_for('add_land') }}">
+        <div class="mb-3">
+            <label for="name" class="form-label">Name</label>
+            <input type="text" class="form-control" id="name" name="name" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="owner" class="form-label">Registered Owner Name</label>
+            <input type="text" class="form-control" id="owner" name="owner" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="location" class="form-label">Location</label>
+            <input type="text" class="form-control" id="location" name="location" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="phone" class="form-label">Mobile Number</label>
+            <input type="text" class="form-control" id="phone" name="phone" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="size" class="form-label">Size (in acres)</label>
+            <input type="number" step="0.01" class="form-control" id="size" name="size" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="price" class="form-label">price (₹)</label>
+            <input type="number" class="form-control" id="price" name="price" required>
+        </div>
+
+        <button type="submit" class="btn btn-success">Add Land</button>
+        <a href="{{ url_for('my_lands') }}" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+{% endblock %}

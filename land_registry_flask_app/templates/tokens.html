@@ -1,0 +1,12 @@
+{% extends "layout.html" %}
+{% block content %}
+<h2>Tokens (blockchain)</h2>
+<table class="table">
+<thead><tr><th>Land DB ID</th><th>tx_hash</th><th>block</th></tr></thead>
+<tbody>
+  {% for t in tokens %}
+  <tr><td>{{ t.get('land_db_id') }}</td><td>{{ t.get('tx_hash') }}</td><td>{{ t.get('blockNumber') }}</td></tr>
+  {% endfor %}
+</tbody>
+</table>
+{% endblock %}
